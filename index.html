@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Независимый обзор Яндекс Плюса: сервисы, возможности и условия подписки.">
+  <meta name="theme-color" content="#0b0b16">
+  <title>Ищем выгоду — обзор Яндекс Плюса</title>
+  <style>
+    :root {
+      --bg: #0b0b16;
+      --panel: #131326;
+      --panel2: #191932;
+      --text: #f7f6ff;
+      --muted: #aaa9c3;
+      --purple: #9875ff;
+      --pink: #e18bff;
+      --line: rgba(255,255,255,.10);
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(ellipse at 80% 0%, rgba(116,76,230,.18), transparent 34rem),
+        radial-gradient(ellipse at 0% 40%, rgba(46,111,205,.12), transparent 32rem), var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    .header {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
+      background: rgba(11,11,22,.78); border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; letter-spacing:-.04em; font-size:1.18rem; }
+    .brand-mark {
+      width: 35px; height:35px; border-radius:12px; display:grid; place-items:center;
+      background:linear-gradient(135deg,var(--purple),var(--pink)); color:#120d24; font-weight:950;
+      box-shadow:0 7px 25px rgba(152,117,255,.3);
+    }
+    .nav-links { display:flex; gap:28px; color:var(--muted); font-size:.94rem; }
+    .nav-links a:hover, .footer a:hover { color:var(--text); }
+    .nav-cta, .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:9px; border:0;
+      border-radius:14px; padding:13px 19px; font-weight:750; cursor:pointer; transition:.2s ease;
+    }
+    .nav-cta, .btn-primary { color:#130d24; background:linear-gradient(120deg,#b39aff,#e4a0ff); box-shadow:0 9px 28px rgba(152,117,255,.22); }
+    .nav-cta:hover, .btn-primary:hover { transform:translateY(-2px); box-shadow:0 13px 34px rgba(152,117,255,.32); }
+    .menu-btn { display:none; border:1px solid var(--line); background:var(--panel); color:white; border-radius:12px; padding:9px 12px; }
+    .hero { padding:94px 0 74px; overflow:hidden; }
+    .hero-grid { display:grid; grid-template-columns:1.08fr .92fr; gap:55px; align-items:center; }
+    .eyebrow { display:inline-flex; gap:9px; align-items:center; padding:7px 12px; border:1px solid rgba(183,153,255,.25); background:rgba(152,117,255,.09); border-radius:99px; color:#d5c7ff; font-size:.85rem; }
+    .dot { width:7px; height:7px; border-radius:50%; background:#b99aff; box-shadow:0 0 12px #b99aff; }
+    h1 { margin:22px 0 18px; font-size:clamp(2.7rem,6vw,5.25rem); line-height:1.02; letter-spacing:-.065em; max-width:700px; }
+    .gradient-text { background:linear-gradient(100deg,#c7b5ff,#f0b4ff 65%,#9dc8ff); color:transparent; background-clip:text; }
+    .lead { max-width:590px; color:var(--muted); font-size:1.12rem; }
+    .hero-actions { display:flex; gap:13px; flex-wrap:wrap; margin-top:29px; }
+    .btn-secondary { border:1px solid var(--line); color:var(--text); background:rgba(255,255,255,.04); }
+    .btn-secondary:hover { background:rgba(255,255,255,.09); transform:translateY(-2px); }
+    .fine { margin-top:17px; color:#8988a5; font-size:.82rem; max-width:550px; }
+    .hero-art { min-height:420px; position:relative; display:grid; place-items:center; }
+    .orb { position:absolute; width:320px; height:320px; border-radius:50%; background:linear-gradient(135deg,rgba(142,104,255,.8),rgba(70,135,255,.22)); filter:blur(2px); opacity:.55; }
+    .showcase { position:relative; width:min(100%,440px); padding:25px; border:1px solid rgba(255,255,255,.16); border-radius:30px; background:linear-gradient(145deg,rgba(35,32,67,.94),rgba(18,18,37,.9)); box-shadow:0 30px 90px rgba(0,0,0,.4); transform:rotate(2deg); }
+    .showcase-top { display:flex; justify-content:space-between; align-items:center; color:#c8c3e3; font-size:.86rem; }
+    .showcase h2 { font-size:2rem; line-height:1.15; letter-spacing:-.04em; margin:27px 0 8px; }
+    .showcase p { color:var(--muted); margin:0 0 22px; }
+    .mini-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .mini { padding:16px; border-radius:18px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.08); }
+    .mini-icon { font-size:1.6rem; }
+    .mini strong { display:block; margin-top:7px; }
+    .mini small { color:var(--muted); }
+    .section { padding:78px 0; }
+    .section-head { max-width:700px; margin-bottom:34px; }
+    .kicker { color:#bba6ff; text-transform:uppercase; font-weight:800; letter-spacing:.13em; font-size:.75rem; }
+    h2.section-title { margin:10px 0 12px; font-size:clamp(2rem,4vw,3.2rem); line-height:1.1; letter-spacing:-.05em; }
+    .section-desc { color:var(--muted); margin:0; }
+    .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+    .card { padding:23px; border-radius:23px; border:1px solid var(--line); background:linear-gradient(150deg,rgba(27,27,52,.95),rgba(17,17,34,.9)); transition:.25s; }
+    .card:hover { transform:translateY(-6px); border-color:rgba(177,145,255,.45); box-shadow:0 18px 45px rgba(0,0,0,.2); }
+    .card-icon { width:53px; height:53px; display:grid; place-items:center; border-radius:17px; font-size:1.65rem; background:linear-gradient(135deg,rgba(152,117,255,.25),rgba(225,139,255,.12)); }
+    .card h3 { margin:20px 0 8px; font-size:1.12rem; }
+    .card p { margin:0; color:var(--muted); font-size:.94rem; }
+    .tag { display:inline-block; margin-top:18px; padding:5px 10px; border-radius:99px; background:rgba(152,117,255,.12); color:#d1c1ff; font-size:.77rem; }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .step { padding:25px; border:1px solid var(--line); background:rgba(255,255,255,.035); border-radius:22px; }
+    .step-num { color:#bca7ff; font-size:.85rem; font-weight:850; letter-spacing:.12em; }
+    .step h3 { margin:13px 0 7px; }
+    .step p { margin:0; color:var(--muted); }
+    .trust { display:grid; grid-template-columns:.9fr 1.1fr; gap:30px; align-items:center; padding:36px; border-radius:28px; border:1px solid rgba(174,145,255,.22); background:linear-gradient(120deg,rgba(115,79,207,.15),rgba(39,77,145,.08)); }
+    .trust-mark { width:76px; height:76px; display:grid; place-items:center; border-radius:24px; background:rgba(180,154,255,.14); font-size:2rem; }
+    .trust h2 { margin:0 0 10px; font-size:1.8rem; letter-spacing:-.04em; }
+    .trust p { margin:0; color:var(--muted); }
+    .faq { max-width:850px; }
+    .faq-item { border-bottom:1px solid var(--line); }
+    .faq-q { width:100%; display:flex; justify-content:space-between; gap:20px; text-align:left; color:var(--text); background:none; border:0; padding:22px 0; cursor:pointer; font-weight:750; font-size:1.03rem; }
+    .faq-q span:last-child { color:#bca7ff; font-size:1.35rem; transition:transform .2s; }
+    .faq-a { display:grid; grid-template-rows:0fr; transition:grid-template-rows .25s ease; }
+    .faq-a > div { overflow:hidden; color:var(--muted); }
+    .faq-item.open .faq-a { grid-template-rows:1fr; }
+    .faq-item.open .faq-q span:last-child { transform:rotate(45deg); }
+    .faq-a p { margin:0; padding:0 35px 20px 0; }
+    .final-cta { text-align:center; padding:48px 25px; border:1px solid rgba(183,153,255,.2); border-radius:30px; background:radial-gradient(ellipse at 50% 0%,rgba(152,117,255,.2),transparent 65%),var(--panel); }
+    .final-cta h2 { font-size:clamp(2rem,4vw,3.1rem); line-height:1.1; letter-spacing:-.05em; margin:0 0 13px; }
+    .final-cta p { color:var(--muted); max-width:650px; margin:0 auto 24px; }
+    footer { border-top:1px solid var(--line); padding:35px 0 25px; color:var(--muted); font-size:.88rem; }
+    .footer-top { display:flex; justify-content:space-between; gap:25px; flex-wrap:wrap; }
+    .footer-links { display:flex; gap:20px; flex-wrap:wrap; }
+    .disclaimer { max-width:850px; margin-top:22px; font-size:.79rem; color:#85849f; }
+    .copyright { margin-top:22px; font-size:.78rem; color:#73728c; }
+    .reveal { opacity:0; transform:translateY(18px); transition:opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+    @media (max-width:900px) {
+      .hero-grid { grid-template-columns:1fr; gap:25px; }
+      .hero { padding-top:65px; }
+      .hero-art { min-height:360px; }
+      .cards { grid-template-columns:repeat(2,1fr); }
+      .trust { grid-template-columns:1fr; }
+    }
+    @media (max-width:650px) {
+      .wrap { width:min(var(--max),calc(100% - 30px)); }
+      .nav { min-height:68px; }
+      .menu-btn { display:block; }
+      .nav-cta { display:none; }
+      .nav-links { display:none; position:absolute; top:68px; left:0; right:0; padding:18px 22px 22px; background:#111124; border-bottom:1px solid var(--line); flex-direction:column; gap:16px; }
+      .nav-links.show { display:flex; }
+      .hero { padding:55px 0 45px; }
+      h1 { font-size:clamp(2.6rem,13vw,4rem); }
+      .hero-art { min-height:330px; }
+      .showcase { padding:20px; }
+      .showcase h2 { font-size:1.65rem; }
+      .section { padding:58px 0; }
+      .cards, .steps { grid-template-columns:1fr; }
+      .trust { padding:25px; }
+      .hero-actions .btn { width:100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; }
+      .reveal { opacity:1; transform:none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Ищем выгоду — на главную"><span class="brand-mark">И</span>Ищем выгоду</a>
+      <nav class="nav-links" id="navLinks" aria-label="Главная навигация">
+        <a href="#services">Сервисы</a><a href="#terms">Как проверить условия</a><a href="#faq">Вопросы</a>
+      </nav>
+      <a class="nav-cta" href="https://plus.yandex.ru/" target="_blank" rel="noopener noreferrer">К Яндекс Плюсу ↗</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <div class="eyebrow"><span class="dot"></span> Независимый обзор подписки</div>
+          <h1>Больше любимого.<br><span class="gradient-text">В одной подписке.</span></h1>
+          <p class="lead">Разбираемся, какие возможности предлагает Яндекс Плюс: кино, музыка, книги и дополнительные преимущества экосистемы.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#services">Посмотреть сервисы <span>↓</span></a>
+            <a class="btn btn-secondary" href="https://plus.yandex.ru/" target="_blank" rel="noopener noreferrer">Официальная страница ↗</a>
+          </div>
+          <p class="fine">Мы не являемся официальным сайтом Яндекса. Состав подписки, цены и специальные предложения могут меняться — проверяйте актуальные условия перед оформлением.</p>
+        </div>
+        <div class="hero-art reveal" aria-label="Иллюстрация возможностей подписки">
+          <div class="orb"></div>
+          <div class="showcase">
+            <div class="showcase-top"><span>ИЩЕМ ВЫГОДУ</span><span>✦ Обзор возможностей</span></div>
+            <h2>Развлечения,<br><span class="gradient-text">которые рядом</span></h2>
+            <p>Один аккаунт — разные сценарии на каждый день.</p>
+            <div class="mini-grid">
+              <div class="mini"><div class="mini-icon">🎬</div><strong>Кино</strong><small>Фильмы и сериалы</small></div>
+              <div class="mini"><div class="mini-icon">🎧</div><strong>Музыка</strong><small>Треки и подкасты</small></div>
+              <div class="mini"><div class="mini-icon">📚</div><strong>Книги</strong><small>Читать и слушать</small></div>
+              <div class="mini"><div class="mini-icon">✦</div><strong>Бонусы</strong><small>Преимущества сервисов</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">Что входит</div>
+          <h2 class="section-title">Знакомые сервисы —<br>разные возможности</h2>
+          <p class="section-desc">Набор преимуществ зависит от действующего тарифа и условий подписки. Ниже — основные направления, которые стоит изучить.</p>
+        </div>
+        <div class="cards">
+          <article class="card reveal"><div class="card-icon">🎬</div><h3>Кинопоиск</h3><p>Фильмы, сериалы, мультфильмы и другой видеоконтент в одном месте.</p><span class="tag">Видео</span></article>
+          <article class="card reveal"><div class="card-icon">🎧</div><h3>Яндекс Музыка</h3><p>Музыка, подкасты и персональные рекомендации под настроение.</p><span class="tag">Аудио</span></article>
+          <article class="card reveal"><div class="card-icon">📚</div><h3>Яндекс Книги</h3><p>Электронные и аудиокниги для чтения и прослушивания.</p><span class="tag">Книги</span></article>
+          <article class="card reveal"><div class="card-icon">👨‍👩‍👧‍👦</div><h3>Для близких</h3><p>У семейного формата есть возможность совместного использования — проверьте актуальные ограничения тарифа.</p><span class="tag">Совместный доступ</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="terms">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">Перед оформлением</div>
+          <h2 class="section-title">Сначала проверьте<br>условия предложения</h2>
+          <p class="section-desc">Промопериоды, стоимость и дата следующего списания могут различаться для разных аккаунтов.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal"><div class="step-num">ШАГ 01</div><h3>Откройте официальный сайт</h3><p>Перейдите на страницу Яндекс Плюса по ссылке и войдите в свой аккаунт непосредственно на стороне Яндекса.</p></article>
+          <article class="step reveal"><div class="step-num">ШАГ 02</div><h3>Изучите цену и срок</h3><p>Проверьте длительность пробного периода, стоимость после него и условия автоматического продления.</p></article>
+          <article class="step reveal"><div class="step-num">ШАГ 03</div><h3>Решите, подходит ли вам</h3><p>Подтверждайте оформление только если вас устраивают все условия, показанные на официальной странице.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="trust reveal">
+          <div><div class="trust-mark">🔒</div></div>
+          <div><h2>Ваши данные остаются у официального сервиса</h2><p>«Ищем выгоду» — информационный обзор. На этом сайте нет формы входа, оплаты или запроса банковских данных. Не вводите пароль и платёжную информацию на сторонних страницах.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">Коротко о главном</div>
+          <h2 class="section-title">Вопросы перед переходом</h2>
+          <p class="section-desc">Ответы помогут разобраться, что проверить до оформления подписки.</p>
+        </div>
+        <div class="faq reveal">
+          <div class="faq-item"><button class="faq-q" aria-expanded="false"><span>Это официальный сайт Яндекса?</span><span>＋</span></button><div class="faq-a"><div><p>Нет. «Ищем выгоду» — независимый информационный проект. Оформление подписки и управление ею происходят на официальных ресурсах Яндекса.</p></div></div></div>
+          <div class="faq-item"><button class="faq-q" aria-expanded="false"><span>Как узнать, какое предложение доступно мне?</span><span>＋</span></button><div class="faq-a"><div><p>Перейдите на официальную страницу и проверьте предложение после входа в свой аккаунт. Доступность промопериода и его условия могут различаться.</p></div></div></div>
+          <div class="faq-item"><button class="faq-q" aria-expanded="false"><span>Будет ли автоматическое списание после пробного периода?</span><span>＋</span></button><div class="faq-a"><div><p>Это зависит от условий конкретного предложения. До подтверждения внимательно прочитайте информацию о следующем платеже и автопродлении.</p></div></div></div>
+          <div class="faq-item"><button class="faq-q" aria-expanded="false"><span>Можно ли отменить подписку?</span><span>＋</span></button><div class="faq-a"><div><p>Управление подпиской и отключение продления доступны в аккаунте Яндекса. Актуальный порядок действий и ограничения смотрите в справке Яндекса.</p></div></div></div>
+          <div class="faq-item"><button class="faq-q" aria-expanded="false"><span>Вы получаете мои платёжные данные?</span><span>＋</span></button><div class="faq-a"><div><p>Нет. На сайте «Ищем выгоду» не предусмотрены формы оплаты или входа в аккаунт. Не отправляйте нам пароли и данные банковских карт.</p></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="final-cta reveal">
+          <h2>Проверьте условия<br><span class="gradient-text">для своего аккаунта</span></h2>
+          <p>Актуальная стоимость, доступные предложения и правила подписки отображаются на официальной странице Яндекс Плюса.</p>
+          <a class="btn btn-primary" href="https://plus.yandex.ru/" target="_blank" rel="noopener noreferrer">Перейти на Яндекс Плюс ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="brand" href="#top"><span class="brand-mark">И</span>Ищем выгоду</a>
+        <div class="footer-links"><a href="#services">Сервисы</a><a href="#terms">Условия</a><a href="#faq">Вопросы</a><a href="https://plus.yandex.ru/" target="_blank" rel="noopener noreferrer">Яндекс Плюс ↗</a></div>
+      </div>
+      <p class="disclaimer">«Ищем выгоду» — независимый информационный сайт. Не является официальным ресурсом Яндекса. Названия сервисов и товарные знаки принадлежат их правообладателям. Условия подписки могут изменяться; проверяйте сведения на официальном сайте перед оформлением.</p>
+      <div class="copyright">© <span id="year"></span> Ищем выгоду. Информация на сайте носит ознакомительный характер.</div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('show');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.textContent = isOpen ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('show');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+
+    document.querySelectorAll('.faq-q').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.closest('.faq-item');
+        const open = item.classList.toggle('open');
+        button.setAttribute('aria-expanded', String(open));
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
